@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>José Eduardo Alvarado Caminade — Adverza</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blue:#1E5EA8;
+  --teal:#2AADA0;
+  --orange:#D94F1E;
+  --fh:'Outfit',sans-serif;
+  --fb:'Space Grotesk',sans-serif;
+}
+html,body{
+  min-height:100%;
+  background:#F7F8FC;
+  font-family:var(--fb);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+body{padding:2rem 1rem;}
+
+.card{
+  width:100%;
+  max-width:380px;
+  background:#fff;
+  border-radius:24px;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,.10), 0 4px 16px rgba(0,0,0,.06);
+}
+
+/* ── HEADER ── */
+.card-header{
+  background:#fff;
+  padding:2.8rem 2rem 1.8rem;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  border-bottom:1px solid #F0F1F5;
+}
+
+.card-header::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 20%, rgba(30,94,168,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 90% 10%, rgba(42,173,160,.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 100%, rgba(217,79,30,.05) 0%, transparent 70%);
+}
+
+.card-header::after{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(42,173,160,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(42,173,160,.04) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+.scanline{
+  position:absolute;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+  animation:scan 5s linear infinite;opacity:.3;z-index:2;
+}
+@keyframes scan{0%{top:0;}100%{top:100%;}}
+
+.header-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(42,173,160,.07);
+  border:1px solid rgba(42,173,160,.2);
+  padding:.3rem .85rem;border-radius:20px;
+  font-size:.65rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:1.5rem;
+  position:relative;z-index:3;
+}
+.blink{width:5px;height:5px;background:var(--teal);border-radius:50%;animation:blinkA 1.2s infinite;}
+@keyframes blinkA{0%,100%{opacity:1;}50%{opacity:0;}}
+
+.big-logo{
+  position:relative;z-index:3;
+  margin-bottom:1rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:.5rem;
+}
+
+.logo-word{
+  font-family:var(--fh);
+  font-weight:900;
+  font-size:3.8rem;
+  letter-spacing:-.05em;
+  line-height:1;
+  display:flex;
+  align-items:baseline;
+}
+
+.l-A{color:#1E5EA8;}
+.l-d{color:#2AADA0;font-style:italic;}
+.l-v{color:#D94F1E;}
+.l-E{color:#1E5EA8;}
+.l-R{color:#2AADA0;}
+.l-Z{color:#D94F1E;}
+.l-a{color:#1E5EA8;font-style:italic;}
+
+.logo-tagline{
+  font-size:.68rem;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--teal);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-tagline::before,.logo-tagline::after{
+  content:'';width:24px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--teal));
+}
+.logo-tagline::after{
+  background:linear-gradient(90deg,var(--teal),transparent);
+}
+
+.logo-stripe{
+  display:flex;height:3px;width:120px;
+  border-radius:10px;overflow:hidden;
+  margin:0 auto;
+}
+.logo-stripe span{flex:1;}
+
+.name-block{
+  position:relative;z-index:3;
+  margin-top:1.6rem;
+  padding-top:1.4rem;
+  border-top:1px dashed rgba(42,173,160,.2);
+}
+
+.card-name{
+  font-family:var(--fh);font-size:1.1rem;font-weight:700;
+  color:#0D0F1A;letter-spacing:-.02em;margin-bottom:.25rem;
+}
+
+.card-role{
+  display:inline-flex;align-items:center;gap:.4rem;
+  font-size:.72rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#fff;
+  background:var(--blue);
+  padding:.28rem .85rem;
+  border-radius:20px;
+}
+
+/* ── BODY ── */
+.card-body{
+  padding:1.4rem 1.8rem 1.8rem;
+  background:#fff;
+}
+
+.contacts{display:flex;flex-direction:column;gap:.7rem;margin-bottom:1.4rem;}
+
+.contact-item{
+  display:flex;align-items:center;gap:.9rem;
+  background:#F7F8FC;border:1px solid #E4E7F0;
+  border-radius:12px;padding:.72rem 1rem;
+  text-decoration:none;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.contact-item:hover{border-color:var(--teal);background:#F0FBFA;transform:translateX(3px);}
+.contact-item:active{transform:scale(.98);}
+
+.ci-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.ci-info{flex:1;min-width:0;}
+.ci-label{font-size:.62rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#9AA0B8;margin-bottom:1px;}
+.ci-value{font-size:.85rem;font-weight:500;color:#0D0F1A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ci-arrow{font-size:.7rem;color:#C0C4D8;flex-shrink:0;}
+
+.btn-save{
+  width:100%;padding:.88rem;
+  background:linear-gradient(135deg,var(--teal),var(--blue));
+  color:#fff;border:none;border-radius:12px;
+  font-family:var(--fb);font-size:.9rem;font-weight:600;
+  cursor:pointer;transition:opacity .2s,transform .2s;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  text-decoration:none;margin-bottom:.7rem;
+  box-shadow:0 4px 16px rgba(42,173,160,.25);
+}
+.btn-save:hover{opacity:.9;transform:translateY(-1px);}
+
+.btn-web{
+  width:100%;padding:.72rem;background:transparent;
+  color:var(--blue);border:1.5px solid #E4E7F0;border-radius:12px;
+  font-family:var(--fb);font-size:.85rem;font-weight:500;
+  cursor:pointer;transition:border-color .2s,background .2s;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  text-decoration:none;
+}
+.btn-web:hover{border-color:var(--blue);background:#EEF4FC;}
+
+.card-footer{
+  text-align:center;padding:.75rem;
+  border-top:1px solid #F0F1F5;background:#FAFBFD;
+}
+.card-footer p{font-size:.68rem;color:#B0B3C8;}
+.card-footer span{color:var(--teal);font-weight:500;}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="card-header">
+    <div class="scanline"></div>
+
+    <div class="header-badge">
+      <div class="blink"></div>
+      Agencia de Marketing 360
+    </div>
+
+    <div class="big-logo">
+      <div class="logo-word">
+        <span class="l-A">A</span><span class="l-d">d</span><span class="l-v">v</span><span class="l-E">E</span><span class="l-R">R</span><span class="l-Z">Z</span><span class="l-a">a</span>
+      </div>
+      <div class="logo-stripe">
+        <span style="background:var(--blue)"></span>
+        <span style="background:var(--teal)"></span>
+        <span style="background:var(--orange)"></span>
+      </div>
+      <div class="logo-tagline">Marketing 360°</div>
+    </div>
+
+    <div class="name-block">
+      <div class="card-name">José Eduardo Alvarado Caminade</div>
+      <div style="margin-top:.5rem;">
+        <span class="card-role">Director Creativo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <div class="contacts">
+
+      <a class="contact-item" href="https://wa.me/50247140475" target="_blank">
+        <div class="ci-icon" style="background:rgba(37,211,102,.1);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="ci-info">
+          <div class="ci-label">WhatsApp</div>
+          <div class="ci-value">+502 4714 0475</div>
+        </div>
+        <div class="ci-arrow">›</div>
+      </a>
+
+      <a class="contact-item" href="mailto:Josecaminade1@gmail.com" target="_blank">
+        <div class="ci-icon" style="background:rgba(30,94,168,.1);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1E5EA8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="ci-info">
+          <div class="ci-label">Correo</div>
+          <div class="ci-value">Josecaminade1@gmail.com</div>
+        </div>
+        <div class="ci-arrow">›</div>
+      </a>
+
+      <div class="contact-item" style="cursor:default;">
+        <div class="ci-icon" style="background:rgba(217,79,30,.1);">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#D94F1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="ci-info">
+          <div class="ci-label">Ubicación</div>
+          <div class="ci-value">Guatemala City, Guatemala</div>
+        </div>
+      </div>
+
+    </div>
+
+    <a href="https://wa.me/50247140475?text=Hola%20José%2C%20vi%20tu%20tarjeta%20de%20Adverza%20y%20me%20interesa%20saber%20más." target="_blank" class="btn-save">
+      💬 Enviar mensaje
+    </a>
+
+    <a href="https://adverza.netlify.app" target="_blank" class="btn-web">
+      🌐 Visitar adverza.netlify.app
+    </a>
+
+  </div>
+
+  <div class="card-footer">
+    <p>Tarjeta digital de <span>Adverza</span> · Marketing 360 · Guatemala 2026</p>
+  </div>
+
+</div>
+</body>
+</html>

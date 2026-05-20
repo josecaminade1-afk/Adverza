@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adverza — Marketing 360°</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --blue:#1E5EA8;--teal:#2AADA0;--orange:#D94F1E;
+  --bg:#FFFFFF;--bg2:#F4F7FF;--bg3:#EAF0FB;
+  --text:#0A0C1A;--muted:#6B7099;--border:#E2E6F3;
+  --fh:'Outfit',sans-serif;--mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--fh);overflow-x:hidden;cursor:none;}
+
+/* CURSOR */
+#cur{position:fixed;width:10px;height:10px;background:var(--orange);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:width .3s,height .3s;}
+#cur-ring{position:fixed;width:38px;height:38px;border:1.5px solid var(--orange);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all .14s ease-out;opacity:.4;}
+#cur.h{width:20px;height:20px;background:var(--teal);}
+#cur-ring.h{width:64px;height:64px;border-color:var(--teal);opacity:.25;}
+@media(max-width:768px){body{cursor:auto;}#cur,#cur-ring{display:none;}}
+
+/* FIXED 3D CANVAS */
+#main-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+
+/* CONTENT */
+#content{position:relative;z-index:10;pointer-events:none;}
+#content a,#content button,#content input,#content textarea,#content select,#content details{pointer-events:all;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:.9rem 3rem;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);pointer-events:all;}
+.logo-letters{display:flex;align-items:baseline;gap:0;font-family:var(--fh);font-weight:900;font-size:1.6rem;letter-spacing:-.04em;line-height:1;}
+.l-A{color:#1E5EA8;}.l-d{color:#2AADA0;font-style:italic;}.l-v{color:#D94F1E;}.l-E{color:#1E5EA8;}.l-R{color:#2AADA0;}.l-Z{color:#D94F1E;}.l-a{color:#1E5EA8;font-style:italic;}
+.logo-tag{font-size:.55rem;font-weight:600;letter-spacing:.1em;color:var(--teal);text-transform:uppercase;margin-left:.4rem;padding:.2rem .5rem;border:1px solid rgba(42,173,160,.3);border-radius:3px;background:rgba(42,173,160,.06);font-family:var(--mono);}
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--teal)!important;color:#fff!important;padding:.5rem 1.4rem;border-radius:6px;font-weight:700!important;transition:box-shadow .3s!important;}
+.nav-cta:hover{box-shadow:0 0 20px rgba(42,173,160,.4)!important;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 2rem 5rem;position:relative;overflow:hidden;background:rgba(255,255,255,.85);}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;}
+.hero-orb-1{width:500px;height:500px;background:var(--teal);opacity:.07;top:-100px;left:-100px;}
+.hero-orb-2{width:400px;height:400px;background:var(--blue);opacity:.06;top:50px;right:-80px;}
+.hero-orb-3{width:350px;height:350px;background:var(--orange);opacity:.05;bottom:0;left:40%;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.6rem;border:1px solid rgba(42,173,160,.3);background:rgba(42,173,160,.06);color:var(--teal);font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:.45rem 1.2rem;border-radius:4px;margin-bottom:2.5rem;font-family:var(--mono);}
+.blink{width:6px;height:6px;background:var(--teal);border-radius:50%;animation:blinkA 1.2s infinite;}
+@keyframes blinkA{0%,100%{opacity:1;}50%{opacity:0;}}
+.hero h1{font-size:clamp(2.5rem,8vw,7rem);font-weight:900;line-height:.92;letter-spacing:-.04em;margin-bottom:2rem;}
+.hero h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--teal);}
+.hero h1 .acc{color:var(--orange);}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.8;max-width:480px;margin-bottom:3rem;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-p{display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 2.3rem;background:var(--teal);color:#fff;font-size:.88rem;font-weight:800;text-decoration:none;border-radius:8px;transition:all .3s;border:none;cursor:none;}
+.btn-p:hover{background:var(--blue);transform:translateY(-3px);box-shadow:0 14px 30px rgba(42,173,160,.3);}
+.btn-g{display:inline-flex;align-items:center;gap:.7rem;padding:.95rem 2.3rem;background:transparent;color:var(--text);font-size:.88rem;font-weight:600;text-decoration:none;border-radius:8px;border:1.5px solid var(--border);transition:all .3s;cursor:none;}
+.btn-g:hover{border-color:var(--teal);color:var(--teal);}
+
+/* TICKER — white bg */
+.ticker-band{background:var(--bg);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:.8rem 0;overflow:hidden;}
+.ticker-inner{display:flex;animation:tick 22s linear infinite;white-space:nowrap;}
+.t-item{display:inline-flex;align-items:center;gap:2rem;padding:0 2rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);}
+.t-sep{color:var(--orange);}
+@keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* METRICS */
+.metrics-band{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);border-top:1px solid var(--border);border-bottom:1px solid var(--border);display:flex;}
+.m-cell{flex:1;padding:2rem;border-right:1px solid var(--border);text-align:center;}
+.m-cell:last-child{border-right:none;}
+.m-num{font-size:2rem;font-weight:900;line-height:1;margin-bottom:.4rem;letter-spacing:-.04em;}
+.m-label{font-family:var(--mono);font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.m-sub{font-size:.72rem;color:var(--muted);margin-top:.2rem;line-height:1.4;}
+
+/* SECTIONS */
+.panel{position:relative;z-index:1;}
+.s-tag{font-family:var(--mono);font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem;}
+.s-tag::before{content:'//';color:var(--orange);}
+.s-title{font-size:clamp(2rem,3.5vw,3rem);font-weight:900;letter-spacing:-.04em;line-height:1.05;margin-bottom:1rem;}
+
+/* POR QUÉ ELEGIRNOS */
+.why-panel{padding:8rem 3rem;background:rgba(244,247,255,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.why-left p{font-size:.9rem;color:var(--muted);line-height:1.9;margin-bottom:.8rem;}
+.why-cards{display:flex;flex-direction:column;gap:1px;background:var(--border);border-radius:12px;overflow:hidden;}
+.why-card{background:var(--bg);padding:1.6rem 1.8rem;display:flex;align-items:flex-start;gap:1.2rem;transition:background .2s;}
+.why-card:hover{background:#EEF8F7;}
+.why-num{font-size:1.6rem;font-weight:900;line-height:1;flex-shrink:0;}
+.why-body h4{font-size:.9rem;font-weight:800;margin-bottom:.3rem;}
+.why-body p{font-size:.8rem;color:var(--muted);line-height:1.65;}
+
+/* SERVICES — accordion */
+.sv-panel{padding:8rem 3rem;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);}
+.sv-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;gap:2rem;}
+.sv-sub{max-width:360px;font-size:.88rem;color:var(--muted);line-height:1.8;}
+.sv-list{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg);}
+
+/* ACCORDION: each service is a <details> */
+details.sv-item{border-bottom:1px solid var(--border);}
+details.sv-item:last-child{border-bottom:none;}
+details.sv-item summary{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:1.5rem;padding:1.7rem 2rem;cursor:pointer;list-style:none;transition:all .3s;position:relative;overflow:hidden;}
+details.sv-item summary::-webkit-details-marker{display:none;}
+details.sv-item summary::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;transform:scaleY(0);transition:transform .35s;transform-origin:bottom;}
+details.sv-item.sv-t summary::before{background:var(--teal);}
+details.sv-item.sv-o summary::before{background:var(--orange);}
+details.sv-item.sv-b summary::before{background:var(--blue);}
+details.sv-item summary:hover{background:#F4F7FF;padding-left:2.8rem;}
+details.sv-item summary::before{transform:scaleY(0);}
+details.sv-item[open] summary::before{transform:scaleY(1);}
+details.sv-item[open] summary{background:#F4F7FF;padding-left:2.8rem;}
+.sv-num{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.1em;}
+.sv-name{font-size:clamp(.95rem,1.6vw,1.3rem);font-weight:800;letter-spacing:-.02em;transition:color .3s;}
+details.sv-item.sv-t[open] .sv-name{color:var(--teal);}
+details.sv-item.sv-o[open] .sv-name{color:var(--orange);}
+details.sv-item.sv-b[open] .sv-name{color:var(--blue);}
+.sv-chevron{font-size:.9rem;color:var(--muted);transition:transform .35s;}
+details.sv-item[open] .sv-chevron{transform:rotate(180deg);color:var(--teal);}
+.sv-body{padding:0 2rem 2rem 4.5rem;animation:expandIn .3s ease;}
+@keyframes expandIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.sv-body p{font-size:.88rem;color:var(--muted);line-height:1.8;max-width:600px;}
+.sv-ver-mas{
+  display:inline-flex;align-items:center;gap:.4rem;
+  margin-top:1.2rem;
+  background:var(--teal);color:#fff;
+  font-size:.75rem;font-weight:700;
+  padding:.5rem 1.1rem;border-radius:6px;
+  text-decoration:none;
+  transition:background .2s,transform .2s;
+  font-family:var(--fh);
+}
+.sv-ver-mas:hover{background:var(--blue);transform:translateY(-1px);}
+.sv-body-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+.sv-tag{font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;border-radius:4px;border:1px solid;}
+.sv-tag-t{color:var(--teal);border-color:rgba(42,173,160,.3);background:rgba(42,173,160,.06);}
+.sv-tag-o{color:var(--orange);border-color:rgba(217,79,30,.3);background:rgba(217,79,30,.06);}
+.sv-tag-b{color:var(--blue);border-color:rgba(30,94,168,.3);background:rgba(30,94,168,.06);}
+
+/* MANIFESTO BAND */
+.mf-band{background:var(--text);padding:6rem 3rem;text-align:center;position:relative;overflow:hidden;}
+.mf-band::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(42,173,160,.1) 0%,transparent 65%);}
+.mf-quote{font-size:clamp(1.5rem,3.2vw,2.4rem);font-weight:800;letter-spacing:-.025em;line-height:1.3;color:#fff;position:relative;z-index:1;max-width:780px;margin:0 auto 1rem;}
+.mf-quote em{color:var(--teal);font-style:normal;}
+.mf-sub{color:rgba(255,255,255,.5);font-size:.88rem;position:relative;z-index:1;}
+.mf-pills{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:2rem;position:relative;z-index:1;}
+.mf-pill{padding:.4rem 1rem;border-radius:4px;font-size:.73rem;font-weight:500;letter-spacing:.05em;border:1px solid;}
+
+/* ABOUT */
+.about-panel{padding:8rem 3rem;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+.about-left p{font-size:.9rem;color:var(--muted);line-height:1.9;margin-bottom:1rem;}
+.about-left p strong{color:var(--text);}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.a-card{border-radius:12px;padding:2rem;transition:all .3s;border:1.5px solid var(--border);background:var(--bg2);position:relative;overflow:hidden;}
+.a-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.a-card:nth-child(1)::before{background:var(--teal);}
+.a-card:nth-child(2)::before{background:var(--orange);}
+.a-card:nth-child(3)::before{background:var(--blue);}
+.a-card:nth-child(4)::before{background:var(--teal);}
+.a-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.08);border-color:transparent;}
+.a-ico{font-size:1.4rem;margin-bottom:.8rem;display:block;}
+.a-num{font-family:var(--mono);font-size:.55rem;color:var(--muted);letter-spacing:.1em;margin-bottom:.8rem;}
+.a-card h4{font-size:.9rem;font-weight:800;margin-bottom:.4rem;letter-spacing:-.02em;}
+.a-card p{font-size:.78rem;color:var(--muted);line-height:1.65;}
+
+/* PROCESS */
+.process-panel{padding:8rem 3rem;background:rgba(244,247,255,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);}
+.p-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:4rem;}
+.p-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:2.5rem 2rem;position:relative;overflow:hidden;transition:all .3s;}
+.p-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;transform:scaleX(0);transform-origin:left;transition:transform .4s;}
+.p-card:nth-child(1)::after{background:var(--teal);}
+.p-card:nth-child(2)::after{background:var(--orange);}
+.p-card:nth-child(3)::after{background:var(--blue);}
+.p-card:nth-child(4)::after{background:var(--teal);}
+.p-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.09);border-color:transparent;}
+.p-card:hover::after{transform:scaleX(1);}
+.p-num{font-size:3.5rem;font-weight:900;letter-spacing:-.05em;line-height:1;margin-bottom:.8rem;color:var(--border);}
+.p-card h3{font-size:.9rem;font-weight:800;margin-bottom:.6rem;letter-spacing:-.02em;}
+.p-card p{font-size:.8rem;color:var(--muted);line-height:1.65;}
+
+/* CONTACT */
+.contact-panel{padding:8rem 3rem;background:rgba(255,255,255,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:5rem;align-items:start;}
+.contact-left p{font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:2rem;}
+.c-channels{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem;}
+.c-ch{display:flex;align-items:center;gap:.8rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:8px;font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.04em;transition:all .25s;}
+.c-ch:hover{border-color:var(--teal);color:var(--teal);background:rgba(42,173,160,.04);}
+.c-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.contact-form{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2.5rem;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;}
+.fg label{font-family:var(--mono);font-size:.54rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);}
+.fg input,.fg textarea,.fg select{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:.85rem 1rem;font-family:var(--fh);font-size:.85rem;outline:none;transition:border-color .2s;width:100%;border-radius:8px;}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--teal);}
+.fg textarea{height:90px;resize:vertical;}
+.btn-form{width:100%;padding:1rem;background:var(--teal);color:#fff;font-family:var(--fh);font-size:.9rem;font-weight:800;border:none;cursor:none;transition:all .3s;margin-top:.5rem;border-radius:8px;}
+.btn-form:hover{background:var(--blue);box-shadow:0 8px 24px rgba(42,173,160,.3);}
+
+/* FOOTER */
+footer{padding:4rem 3rem 2rem;background:var(--text);}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.foot-logo{display:flex;align-items:baseline;font-family:var(--fh);font-weight:900;font-size:1.5rem;letter-spacing:-.04em;margin-bottom:1rem;}
+.foot-brand p{font-size:.75rem;color:rgba(255,255,255,.28);line-height:1.7;max-width:200px;font-family:var(--mono);}
+.foot-col h4{font-family:var(--mono);font-size:.52rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:1.5rem;}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:.8rem;}
+.foot-col ul a{font-size:.8rem;color:rgba(255,255,255,.32);text-decoration:none;transition:color .2s;}
+.foot-col ul a:hover{color:var(--teal);}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;}
+.foot-bottom p{font-family:var(--mono);font-size:.56rem;color:rgba(255,255,255,.16);letter-spacing:.08em;}
+
+/* WHATSAPP FLOATING BUTTON */
+#wa-float{position:fixed;bottom:2rem;right:2rem;z-index:600;display:flex;align-items:center;gap:.7rem;background:#25D366;color:#fff;padding:.85rem 1.4rem;border-radius:50px;text-decoration:none;font-family:var(--fh);font-size:.82rem;font-weight:700;box-shadow:0 6px 24px rgba(37,211,102,.4);transition:all .3s;pointer-events:all !important;cursor:pointer;}
+#wa-float:hover{background:#1ebe5d;transform:translateY(-3px);box-shadow:0 10px 32px rgba(37,211,102,.5);}
+#wa-float svg{flex-shrink:0;}
+@media(max-width:600px){#wa-float span{display:none;}#wa-float{padding:.9rem;border-radius:50%;}}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .8s,transform .8s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  nav{padding:.9rem 1.5rem;}.nav-links{display:none;}
+  .why-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:3rem;}
+  .sv-header{flex-direction:column;gap:2rem;}
+  details.sv-item summary{grid-template-columns:40px 1fr auto;gap:1rem;}
+  .sv-body{padding:0 1.5rem 1.5rem 3.5rem;}
+  .p-grid{grid-template-columns:1fr 1fr;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .metrics-band{flex-wrap:wrap;}.m-cell{min-width:50%;}
+  .why-panel,.sv-panel,.about-panel,.process-panel,.contact-panel{padding:5rem 1.5rem;}
+  .mf-band{padding:5rem 1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<canvas id="main-canvas"></canvas>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a id="wa-float" href="https://wa.me/50247140475?text=Hola%20Adverza%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios." target="_blank" rel="noopener" onclick="window.open(this.href,'_blank');return false;">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<div id="content">
+
+<!-- NAV -->
+<nav>
+  <a href="#inicio" style="display:flex;align-items:center;text-decoration:none;">
+    <div class="logo-letters"><span class="l-A">A</span><span class="l-d">d</span><span class="l-v">v</span><span class="l-E">e</span><span class="l-R">r</span><span class="l-Z">z</span><span class="l-a">a</span></div>
+    <span class="logo-tag">360°</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#por-que">Por qué</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto" class="nav-cta">Hablemos</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero panel" id="inicio">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+  <div class="hero-eyebrow"><div class="blink"></div>Agencia de Marketing 360° · Guatemala</div>
+  <h1>
+    <span class="outline">Creatividad</span><br>
+    que genera <span class="acc">resultados</span>
+  </h1>
+  <p class="hero-sub">Adverza es la agencia donde estrategia, diseño y datos trabajan juntos para hacer crecer tu marca desde el primer día.</p>
+  <div class="hero-btns">
+    <a href="#contacto" class="btn-p">¡Empezar ahora!</a>
+    <a href="#servicios" class="btn-g">Ver servicios</a>
+  </div>
+</section>
+
+<!-- TICKER — fondo blanco -->
+<div class="ticker-band">
+  <div class="ticker-inner">
+    <div class="t-item">Marketing 360<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Estrategia Digital<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Branding<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Performance Ads<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">SEO<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Social Media<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Automatización<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Contenido<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Guatemala<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Resultados Reales<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Marketing 360<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Estrategia Digital<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Branding<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Performance Ads<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">SEO<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Social Media<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Automatización<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Contenido<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Guatemala<span class="t-sep"> ✦ </span></div>
+    <div class="t-item">Resultados Reales<span class="t-sep"> ✦ </span></div>
+  </div>
+</div>
+
+<!-- METRICS -->
+<div class="metrics-band">
+  <div class="m-cell">
+    <div class="m-num" style="color:var(--teal)">✓</div>
+    <div class="m-label">Resultados medibles</div>
+    <div class="m-sub">Cada acción tiene métricas claras</div>
+  </div>
+  <div class="m-cell">
+    <div class="m-num" style="color:var(--orange)">360°</div>
+    <div class="m-label">Cobertura Digital</div>
+    <div class="m-sub">Todos los canales integrados</div>
+  </div>
+  <div class="m-cell">
+    <div class="m-num" style="color:var(--blue)">100%</div>
+    <div class="m-label">Compromiso</div>
+    <div class="m-sub">Dedicación total a tu marca</div>
+  </div>
+  <div class="m-cell">
+    <div class="m-num">GTM</div>
+    <div class="m-label">Guatemala</div>
+    <div class="m-sub">Presencia y conocimiento local</div>
+  </div>
+</div>
+
+<!-- POR QUÉ ELEGIRNOS -->
+<section class="why-panel panel" id="por-que">
+  <div class="why-grid reveal">
+    <div class="why-left">
+      <div class="s-tag">Por qué elegirnos</div>
+      <h2 class="s-title">Empezar desde cero<br>es nuestra ventaja</h2>
+      <p>Sin fórmulas repetidas. Sin plantillas de otros clientes. Cada proyecto recibe el 100% de nuestra energía y atención desde el primer mensaje.</p>
+      <p>Somos nuevos en el mercado, no en el conocimiento.</p>
+    </div>
+    <div class="why-cards">
+      <div class="why-card">
+        <div class="why-num" style="color:var(--teal)">01</div>
+        <div class="why-body"><h4>Atención total</h4><p>Tu proyecto no se perderá entre cientos de clientes. Eres prioritario desde el día uno.</p></div>
+      </div>
+      <div class="why-card">
+        <div class="why-num" style="color:var(--orange)">02</div>
+        <div class="why-body"><h4>Precios de lanzamiento</h4><p>Condiciones especiales para primeros clientes. Crecemos juntos desde el inicio.</p></div>
+      </div>
+      <div class="why-card">
+        <div class="why-num" style="color:var(--blue)">03</div>
+        <div class="why-body"><h4>Ideas 100% originales</h4><p>Cada propuesta se diseña desde cero para tu marca. Sin copy-paste, sin atajos.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES — accordion -->
+<section class="sv-panel panel" id="servicios">
+  <div class="sv-header reveal">
+    <div><div class="s-tag">Servicios</div><h2 class="s-title">Todo lo que tu marca<br>necesita para competir</h2></div>
+    <p class="sv-sub">Una suite completa de marketing con el sello creativo y estratégico de Adverza. Haz clic en cada servicio para ver el detalle.</p>
+  </div>
+  <div class="sv-list reveal">
+
+    <details class="sv-item sv-t">
+      <summary><span class="sv-num">01</span><span class="sv-name">Estrategia Digital</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Analizamos tu marca, tu competencia y tu audiencia para diseñar un plan de marketing claro con objetivos medibles y acciones concretas. Cada decisión tiene un propósito.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-t">Análisis de mercado</span><span class="sv-tag sv-tag-t">KPIs</span><span class="sv-tag sv-tag-t">Roadmap</span></div>
+        <a href="servicios/estrategia-digital.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-o">
+      <summary><span class="sv-num">02</span><span class="sv-name">Performance & Ads</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Creamos y optimizamos campañas publicitarias en Google, Meta y más. Cada quetzal invertido trabaja para atraer clientes reales y generar resultados medibles.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-o">Google Ads</span><span class="sv-tag sv-tag-o">Meta Ads</span><span class="sv-tag sv-tag-o">TikTok Ads</span></div>
+        <a href="servicios/performance-ads.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-b">
+      <summary><span class="sv-num">03</span><span class="sv-name">Branding & Diseño</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Construimos la identidad visual de tu marca desde cero. Logo, colores, tipografía y todo lo que hace que tu marca sea reconocible e inolvidable.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-b">Identidad visual</span><span class="sv-tag sv-tag-b">Logotipo</span><span class="sv-tag sv-tag-b">Manual de marca</span></div>
+        <a href="servicios/branding-diseno.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-t">
+      <summary><span class="sv-num">04</span><span class="sv-name">Manejo de Redes Sociales</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Gestionamos tus redes con estrategia, creatividad y constancia. Nos encargamos de todo para que vos te enfoqués en hacer crecer tu negocio.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-t">Instagram</span><span class="sv-tag sv-tag-t">TikTok</span><span class="sv-tag sv-tag-t">Facebook</span><span class="sv-tag sv-tag-t">WhatsApp</span></div>
+        <a href="servicios/redes-sociales.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-o">
+      <summary><span class="sv-num">05</span><span class="sv-name">Grabación de Contenido Digital</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Producimos videos, reels y material audiovisual profesional que muestra lo mejor de tu marca y convierte espectadores en clientes.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-o">Video</span><span class="sv-tag sv-tag-o">Fotografía</span><span class="sv-tag sv-tag-o">Reels</span><span class="sv-tag sv-tag-o">Edición</span></div>
+        <a href="servicios/grabacion-contenido.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-b">
+      <summary><span class="sv-num">06</span><span class="sv-name">Activaciones BTL</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Diseñamos experiencias presenciales que generan impacto real. Eventos, activaciones y dinámicas que conectan tu marca directamente con las personas.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-b">Eventos</span><span class="sv-tag sv-tag-b">Activaciones</span><span class="sv-tag sv-tag-b">Punto de venta</span></div>
+        <a href="servicios/activaciones-btl.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-t">
+      <summary><span class="sv-num">07</span><span class="sv-name">Servicio ATL</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Publicidad en medios masivos: televisión, radio, prensa y vallas publicitarias. Máximo alcance para que toda Guatemala conozca tu marca.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-t">Televisión</span><span class="sv-tag sv-tag-t">Radio</span><span class="sv-tag sv-tag-t">Vallas</span><span class="sv-tag sv-tag-t">Prensa</span></div>
+        <a href="servicios/atl.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-o">
+      <summary><span class="sv-num">08</span><span class="sv-name">Servicio TTL</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>La combinación perfecta de ATL y BTL. Una estrategia 360° que cubre todos los canales al mismo tiempo con un mensaje coherente y poderoso.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-o">Estrategia integral</span><span class="sv-tag sv-tag-o">Todos los canales</span><span class="sv-tag sv-tag-o">360°</span></div>
+        <a href="servicios/ttl.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-b">
+      <summary><span class="sv-num">09</span><span class="sv-name">Creación de Página Web</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Diseñamos y desarrollamos tu presencia digital profesional, moderna y optimizada. Tu web, tu mejor vendedor disponible las 24 horas del día.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-b">Diseño web</span><span class="sv-tag sv-tag-b">Desarrollo</span><span class="sv-tag sv-tag-b">Landing page</span></div>
+        <a href="servicios/pagina-web.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-t">
+      <summary><span class="sv-num">10</span><span class="sv-name">Venta por Redes Sociales</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Vendemos tu producto directamente a través de redes sociales. Vos ponés el inventario, nosotros lo movemos y generamos ventas reales para tu negocio.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-t">Social Selling</span><span class="sv-tag sv-tag-t">E-commerce</span><span class="sv-tag sv-tag-t">Lives de venta</span></div>
+        <a href="servicios/venta-redes.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-o">
+      <summary><span class="sv-num">11</span><span class="sv-name">Presentaciones Digitales</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Diseñamos presentaciones profesionales que impresionan, convencen y cierran negocios. Pitch decks, propuestas comerciales y reportes que destacan.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-o">Pitch Deck</span><span class="sv-tag sv-tag-o">Propuestas</span><span class="sv-tag sv-tag-o">Reportes</span></div>
+        <a href="servicios/presentaciones.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-b">
+      <summary><span class="sv-num">12</span><span class="sv-name">Tarjetas de Presentación NFC</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Tarjetas inteligentes que comparten toda tu información con solo acercarlas a cualquier teléfono. La primera impresión que nadie olvida.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-b">NFC</span><span class="sv-tag sv-tag-b">Tarjeta digital</span><span class="sv-tag sv-tag-b">Smart card</span></div>
+        <a href="servicios/tarjetas-nfc.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+    <details class="sv-item sv-t">
+      <summary><span class="sv-num">13</span><span class="sv-name">Diseño y Producción de Material POP</span><span class="sv-chevron">▾</span></summary>
+      <div class="sv-body">
+        <p>Diseñamos y producimos todo el material físico que tu marca necesita: gorras, pachones, uniformes, volantes, banners y mucho más. Tu marca en cada detalle.</p>
+        <div class="sv-body-tags"><span class="sv-tag sv-tag-t">Gorras</span><span class="sv-tag sv-tag-t">Pachones</span><span class="sv-tag sv-tag-t">Uniformes</span><span class="sv-tag sv-tag-t">Material impreso</span></div>
+        <a href="servicios/material-pop.html" class="sv-ver-mas">Ver más →</a>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- MANIFESTO — nacemos para hacer diferente -->
+<div class="mf-band panel reveal">
+  <blockquote class="mf-quote">"Nacemos para hacer <em>diferente</em> lo que todos hacen igual."</blockquote>
+  <p class="mf-sub">En Adverza la creatividad no es un extra — es el núcleo de todo lo que hacemos.</p>
+  <div class="mf-pills">
+    <span class="mf-pill" style="color:var(--teal);border-color:rgba(42,173,160,.4);background:rgba(42,173,160,.1);">Creatividad sin límites</span>
+    <span class="mf-pill" style="color:var(--orange);border-color:rgba(217,79,30,.4);background:rgba(217,79,30,.1);">Resultados reales</span>
+    <span class="mf-pill" style="color:#6EE7B7;border-color:rgba(110,231,183,.4);background:rgba(110,231,183,.1);">Estrategia data-driven</span>
+    <span class="mf-pill" style="color:#E8C97A;border-color:rgba(232,201,122,.4);background:rgba(232,201,122,.1);">100% original</span>
+    <span class="mf-pill" style="color:var(--teal);border-color:rgba(42,173,160,.4);background:rgba(42,173,160,.1);">Atención personalizada</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-panel panel" id="nosotros">
+  <div class="about-grid reveal">
+    <div class="about-left">
+      <div class="s-tag">Quiénes somos</div>
+      <h2 class="s-title">Nuevos en el mercado,<br>no en el conocimiento</h2>
+      <p>Somos creativos, estrategas y apasionados por el marketing digital. Llegamos en mayo 2026 con hambre de demostrar que se puede hacer mejor.</p>
+      <p>Nuestro tamaño pequeño es nuestra mayor fortaleza: <strong>cada cliente importa, cada detalle cuenta</strong> y cada proyecto recibe lo mejor de nosotros.</p>
+      <br><a href="#contacto" class="btn-p" style="display:inline-flex;margin-top:.5rem;">¡Empezar ahora!</a>
+    </div>
+    <div class="about-cards">
+      <div class="a-card"><span class="a-ico">🎯</span><h4>Estrategia real</h4><p>Decisiones basadas en datos, no en suposiciones ni tendencias vacías.</p></div>
+      <div class="a-card"><span class="a-ico">✦</span><h4>Creatividad aplicada</h4><p>Ideas originales diseñadas específicamente para tu marca y audiencia.</p></div>
+      <div class="a-card"><span class="a-ico">💬</span><h4>Comunicación clara</h4><p>Siempre sabrás qué se hace, por qué y qué resultados genera.</p></div>
+      <div class="a-card"><span class="a-ico">🚀</span><h4>Precios honestos</h4><p>Condiciones especiales para crecer juntos desde el primer día.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process-panel panel" id="proceso">
+  <div class="reveal" style="text-align:center;"><div class="s-tag" style="justify-content:center;">Metodología</div><h2 class="s-title" style="text-align:center;">Cómo trabajamos</h2></div>
+  <div class="p-grid reveal">
+    <div class="p-card"><div class="p-num">01</div><h3>Descubrimiento</h3><p>Analizamos tu negocio, mercado, audiencia y competencia para entender el terreno y definir las oportunidades.</p></div>
+    <div class="p-card"><div class="p-num">02</div><h3>Estrategia</h3><p>Construimos un plan integral con objetivos claros, KPIs definidos y acciones específicas para cada canal.</p></div>
+    <div class="p-card"><div class="p-num">03</div><h3>Ejecución</h3><p>Implementamos con la más alta calidad creativa y técnica, con atención obsesiva al detalle en cada pieza.</p></div>
+    <div class="p-card"><div class="p-num">04</div><h3>Optimización</h3><p>Medimos, analizamos y ajustamos continuamente para maximizar el retorno de cada acción.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT — sin oferta de lanzamiento -->
+<section class="contact-panel panel" id="contacto">
+  <div class="s-tag reveal">Contacto</div>
+  <h2 class="s-title reveal">¿Listo para crecer?</h2>
+  <div class="contact-grid reveal" style="margin-top:3rem;">
+    <div class="contact-left">
+      <p>Cuéntanos tu proyecto. Sin compromisos, sin fórmulas repetidas. Solo una conversación honesta sobre cómo podemos hacer crecer tu marca.</p>
+      <div class="c-channels">
+        <div class="c-ch"><div class="c-dot" style="background:var(--teal)"></div>Josecaminade1@gmail.com</div>
+        <a href="https://wa.me/50247140475?text=Hola%20Adverza%2C%20me%20interesa%20conocer%20m%C3%A1s%20sobre%20sus%20servicios." target="_blank" rel="noopener" class="c-ch" style="text-decoration:none;"><div class="c-dot" style="background:#25D366"></div>WhatsApp: +502 4714 0475 →</a>
+        <div class="c-ch"><div class="c-dot" style="background:var(--blue)"></div>Guatemala</div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="fg"><label>Nombre</label><input type="text" id="f-nombre" placeholder="Tu nombre"></div>
+        <div class="fg"><label>Negocio</label><input type="text" id="f-negocio" placeholder="Tu empresa"></div>
+      </div>
+      <div class="fg"><label>Email o WhatsApp</label><input type="text" id="f-contacto" placeholder="Cómo contactarte"></div>
+      <div class="fg"><label>¿Qué necesitas?</label>
+        <select id="f-servicio">
+          <option value="" disabled selected>Selecciona un servicio</option>
+          <option>Estrategia Digital</option>
+          <option>Performance & Ads</option>
+          <option>Branding & Diseño</option>
+          <option>Manejo de Redes Sociales</option>
+          <option>Grabación de Contenido Digital</option>
+          <option>Activaciones BTL</option>
+          <option>Servicio ATL</option>
+          <option>Servicio TTL</option>
+          <option>Creación de Página Web</option>
+          <option>Venta por Redes Sociales</option>
+          <option>Presentaciones Digitales</option>
+          <option>Tarjetas de Presentación NFC</option>
+          <option>Diseño y Producción de Material POP</option>
+          <option>Marketing 360° completo</option>
+        </select>
+      </div>
+      <div class="fg"><label>Tu proyecto</label><textarea id="f-mensaje" placeholder="¿Qué quieres lograr? ¿Cuál es tu mayor reto hoy?"></textarea></div>
+      <button class="btn-form" onclick="handleSend(this)">¡Empezar ahora!</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="foot-logo"><span class="l-A">A</span><span class="l-d">d</span><span class="l-v">v</span><span class="l-E">e</span><span class="l-R">r</span><span class="l-Z">z</span><span class="l-a">a</span></div>
+      <p>Agencia de marketing 360°. Estrategia, creatividad y tecnología para marcas que lideran en Guatemala.</p>
+    </div>
+    <div class="foot-col"><h4>Servicios</h4><ul><li><a href="servicios/estrategia-digital.html">Estrategia Digital</a></li><li><a href="servicios/performance-ads.html">Performance & Ads</a></li><li><a href="servicios/branding-diseno.html">Branding & Diseño</a></li><li><a href="servicios/redes-sociales.html">Redes Sociales</a></li><li><a href="servicios/grabacion-contenido.html">Contenido Digital</a></li><li><a href="servicios/activaciones-btl.html">Activaciones BTL</a></li><li><a href="servicios/atl.html">Servicio ATL</a></li><li><a href="servicios/ttl.html">Servicio TTL</a></li><li><a href="servicios/pagina-web.html">Página Web</a></li><li><a href="servicios/venta-redes.html">Venta por Redes</a></li><li><a href="servicios/presentaciones.html">Presentaciones</a></li><li><a href="servicios/tarjetas-nfc.html">Tarjetas NFC</a></li><li><a href="servicios/material-pop.html">Material POP</a></li></ul></div>
+    <div class="foot-col"><h4>Agencia</h4><ul><li><a href="#">Nosotros</a></li><li><a href="#">Metodología</a></li><li><a href="#">Por qué elegirnos</a></li></ul></div>
+    <div class="foot-col"><h4>Contacto</h4><ul><li><a href="#">Josecaminade1@gmail.com</a></li><li><a href="#">+502 4714 0475</a></li><li><a href="#">Guatemala</a></li></ul></div>
+  </div>
+  <div class="foot-bottom"><p>© 2026 Adverza · Marketing 360° · Guatemala</p><p>Diseñado para crecer</p></div>
+</footer>
+
+</div><!-- end #content -->
+
+<script>
+/* ── MOBILE: no 3D canvas ── */
+const isMobile=/Android|iPhone|iPad|iPod|Opera Mini|IEMobile/i.test(navigator.userAgent)||window.innerWidth<768;
+if(!isMobile){
+  const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+  s.onload=init3D;
+  document.head.appendChild(s);
+}
+
+function init3D(){
+  const canvas=document.getElementById('main-canvas');
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth,window.innerHeight);
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(65,window.innerWidth/window.innerHeight,.1,300);
+  scene.add(new THREE.AmbientLight(0xffffff,.4));
+  const pL1=new THREE.PointLight(0x2AADA0,4,60); scene.add(pL1);
+  const pL2=new THREE.PointLight(0xD94F1E,3,60); scene.add(pL2);
+  const pL3=new THREE.PointLight(0x1E5EA8,3,60); scene.add(pL3);
+  const floaters=[];
+  const cols=[0x2AADA0,0xD94F1E,0x1E5EA8,0x44d4c8,0xff7744,0x4488cc];
+  const geos=[
+    ()=>new THREE.SphereGeometry(.5+Math.random()*.7,12,12),
+    ()=>new THREE.IcosahedronGeometry(.4+Math.random()*.6,0),
+    ()=>new THREE.OctahedronGeometry(.4+Math.random()*.5,0),
+    ()=>new THREE.TorusGeometry(.4+Math.random()*.3,.1,6,14),
+    ()=>new THREE.BoxGeometry(.6,.6,.6),
+  ];
+  for(let i=0;i<45;i++){
+    const m=new THREE.Mesh(
+      geos[Math.floor(Math.random()*geos.length)](),
+      new THREE.MeshPhongMaterial({color:cols[Math.floor(Math.random()*cols.length)],transparent:true,opacity:Math.random()*.2+.06,wireframe:Math.random()>.5,shininess:80})
+    );
+    m.position.set((Math.random()-.5)*28,(Math.random()-.5)*20,-Math.random()*240-5);
+    m.userData={rx:Math.random()*.008,ry:Math.random()*.007};
+    scene.add(m);floaters.push(m);
+  }
+  const pGeo=new THREE.BufferGeometry();
+  const pPos=[];
+  for(let i=0;i<1500;i++) pPos.push((Math.random()-.5)*60,(Math.random()-.5)*40,-Math.random()*250);
+  pGeo.setAttribute('position',new THREE.Float32BufferAttribute(pPos,3));
+  scene.add(new THREE.Points(pGeo,new THREE.PointsMaterial({color:0x2AADA0,size:.06,transparent:true,opacity:.15})));
+  let scrollY=0,mx=0,my=0;
+  window.addEventListener('scroll',()=>scrollY=window.scrollY);
+  document.addEventListener('mousemove',e=>{mx=(e.clientX/window.innerWidth-.5)*2;my=(e.clientY/window.innerHeight-.5)*2;});
+  window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+  let t=0;
+  (function anim(){
+    requestAnimationFrame(anim);t+=.004;
+    camera.position.z+=(-scrollY*.018-camera.position.z)*.04;
+    camera.position.x+=(mx*1.5-camera.position.x)*.03;
+    camera.position.y+=(-my*1.2-camera.position.y)*.03;
+    camera.lookAt(camera.position.x*.2,camera.position.y*.2,camera.position.z-10);
+    floaters.forEach(f=>{f.rotation.x+=f.userData.rx;f.rotation.y+=f.userData.ry;if(f.position.z>camera.position.z+5){f.position.z-=240;f.position.x=(Math.random()-.5)*28;f.position.y=(Math.random()-.5)*20;}});
+    pL1.position.set(Math.sin(t)*16,Math.cos(t*.7)*12,camera.position.z-20);
+    pL2.position.set(Math.cos(t*.9)*16,Math.sin(t)*9,camera.position.z-15);
+    pL3.position.set(Math.sin(t*.6)*10,Math.cos(t*.8)*14,camera.position.z-25);
+    renderer.render(scene,camera);
+  })();
+}
+
+/* CURSOR */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let cmx=0,cmy=0,crx=0,cry=0;
+document.addEventListener('mousemove',e=>{cmx=e.clientX;cmy=e.clientY;cur.style.left=cmx+'px';cur.style.top=cmy+'px';});
+(function ca(){crx+=(cmx-crx)*.12;cry+=(cmy-cry)*.12;ring.style.left=crx+'px';ring.style.top=cry+'px';requestAnimationFrame(ca);})();
+document.querySelectorAll('a,button,details summary,.why-card,.a-card,.p-card').forEach(el=>{el.addEventListener('mouseenter',()=>{cur.classList.add('h');ring.classList.add('h');});el.addEventListener('mouseleave',()=>{cur.classList.remove('h');ring.classList.remove('h');});});
+
+/* REVEAL */
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});});});
+
+/* FORM */
+async function handleSend(btn){
+  const n=document.getElementById('f-nombre').value.trim(),c=document.getElementById('f-contacto').value.trim();
+  if(!n||!c){alert('Por favor ingresa tu nombre y cómo contactarte.');return;}
+  btn.textContent='Enviando...';btn.disabled=true;
+  try{const r=await fetch('https://formspree.io/f/mojrdvao',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nombre:n,negocio:document.getElementById('f-negocio').value||'No indicado',contacto:c,servicio:document.getElementById('f-servicio').value||'No seleccionado',mensaje:document.getElementById('f-mensaje').value||'Sin mensaje'})});
+  if(r.ok){btn.textContent='✓ ¡Enviado! Te contactamos pronto.';btn.style.background='#2AADA0';}
+  else{btn.textContent='❌ Algo salió mal.';btn.style.background='#e74c3c';}}
+  catch(e){btn.textContent='❌ Error de conexión.';btn.style.background='#e74c3c';}
+  btn.disabled=false;setTimeout(()=>{btn.textContent='¡Empezar ahora!';btn.style.background='';},5000);}
+</script>
+</body>
+</html>
